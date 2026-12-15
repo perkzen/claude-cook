@@ -1,0 +1,51 @@
+name: LidAwake
+options:
+  bundleIdPrefix: com.domenperko
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+
+targets:
+  LidAwake:
+    type: application
+    platform: macOS
+    sources:
+      - LidAwake
+    settings:
+      base:
+        PRODUCT_NAME: Lid Awake
+        PRODUCT_MODULE_NAME: LidAwake
+        PRODUCT_BUNDLE_IDENTIFIER: com.domenperko.LidAwake
+        # Signed to run locally. Not sandboxed: the app runs `sudo pmset`,
+        # which the sandbox forbids.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: LidAwake/Info.plist
+      properties:
+        CFBundleName: "$(PRODUCT_NAME)"
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        LSApplicationCategoryType: public.app-category.utilities
+        # Menu bar only: no Dock icon, no app menu.
+        LSUIElement: true
+
+schemes:
+  LidAwake:
+    build:
+      targets:
+        LidAwake: all
+    run:
+      config: Debug
