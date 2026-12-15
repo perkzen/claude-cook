@@ -1,0 +1,19 @@
+README.md
+  s_6323c589e4faf2::t_3cc175e5ea7361 24-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "27ca4c3f1f27d90ca5b44467c879a2e8be19c17d",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
