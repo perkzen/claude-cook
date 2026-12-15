@@ -1,0 +1,21 @@
+README.md
+  s_6323c589e4faf2::t_66f9967af60037 24-38,77
+Scripts/build-local.sh
+  s_6323c589e4faf2::t_e656f3d00b30ea 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "72b26ceaa12afd457a9de0f469c4e5f1a2337da6",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
