@@ -41,7 +41,7 @@ struct MenuContent: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(14)
-        .frame(width: 300)
+        .frame(width: 324)
         // The setting can change behind the app's back; read it each time the
         // panel opens.
         .onAppear { state.refresh() }
@@ -49,15 +49,7 @@ struct MenuContent: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            Image(systemName: state.isSleepDisabled ? "cup.and.heat.waves.fill" : "moon.zzz.fill")
-                .font(.title2)
-                .foregroundStyle(state.isSleepDisabled ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
-                .frame(width: 44, height: 44)
-                // Tinted while awake, so the state reads at a glance.
-                .glassEffect(
-                    state.isSleepDisabled ? .regular.tint(.accentColor) : .regular,
-                    in: .circle
-                )
+            PanelMascot(cooking: state.isSleepDisabled)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Stay awake")

@@ -4,7 +4,8 @@ set -eu
 cd "$(dirname "$0")/.."
 
 tool=$(mktemp -d)/render-screenshots
-swiftc -swift-version 6 -default-isolation MainActor -parse-as-library \
-  ClaudeCook/MenuContent.swift Scripts/render-screenshots.swift -o "$tool"
+swiftc -swift-version 6 -default-isolation MainActor -D SCREENSHOTS -parse-as-library \
+  ClaudeCook/Mascot.swift ClaudeCook/MenuContent.swift Scripts/render-screenshots.swift -o "$tool"
+cp ClaudeCook/*.png "$(dirname "$tool")/"
 mkdir -p docs
 "$tool" docs

@@ -13,10 +13,20 @@ turn it back off), and always shows the system's real state, so it stays correct
 you change the setting from a terminal.
 
 While it is on, the Mac does not sleep at all, on battery or power, and the setting
-survives a reboot. Don't put the Mac in a bag with it on: it will get hot and drain
-the battery.
+stays active after you quit Claude Cook. A bag can trap heat while work continues.
+Turn off **Stay awake** and let your Mac sleep before packing it.
 
 ## Install
+
+Requires macOS 26 or later. Supports Apple silicon and Intel.
+
+1. Download the DMG from [GitHub Releases](https://github.com/perkzen/claude-cook/releases/latest).
+2. Open it and drag Claude Cook to Applications.
+3. Eject the disk image and open Claude Cook from Applications. Look for the pixel mascot in the menu bar. The chef hat means **Stay awake** is on.
+
+This build is ad hoc signed and has no Apple notarization. macOS may block the downloaded app. You can also build from source below.
+
+## Build locally
 
 Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
@@ -52,3 +62,5 @@ xcodebuild -project ClaudeCook.xcodeproj -scheme ClaudeCook -destination 'platfo
 
 The pictures above are the app's own menu view, captured over a stand-in wallpaper by
 `Scripts/render-screenshots.sh`; run it again after changing the menu.
+
+To build and verify a drag-and-drop DMG, run `Scripts/package-release.sh`. It installs dmgbuild in a local Python virtual environment under `build/`.
