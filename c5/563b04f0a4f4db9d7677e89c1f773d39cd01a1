@@ -1,0 +1,25 @@
+LidAwake/MenuContent.swift
+  s_9ec092b2a55689::t_b85a7622836008 1-49
+README.md
+  s_9ec092b2a55689::t_d50a709cf9c856 5-10,38-39,52-54
+Scripts/render-screenshots.sh
+  s_9ec092b2a55689::t_8be171e1af9683 1-10
+Scripts/render-screenshots.swift
+  s_9ec092b2a55689::t_a8fbcbfdc679f9 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c5563b04f0a4f4db9d7677e89c1f773d39cd01a1",
+  "prompts": {},
+  "sessions": {
+    "s_9ec092b2a55689": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298d989e-e20b-4722-95a0-d7b9ebd42d09",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
