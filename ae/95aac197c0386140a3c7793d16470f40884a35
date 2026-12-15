@@ -1,0 +1,29 @@
+ClaudeCook/Mascot.swift
+  s_6323c589e4faf2::t_89c0ac10d3911f 51-53
+project.yml
+  s_6323c589e4faf2::t_b51ef07f7f06fa 12-13
+Scripts/render-demo.sh
+  s_6323c589e4faf2::t_89c0ac10d3911f 1-15
+Scripts/render-demo.swift
+  s_6323c589e4faf2::t_89c0ac10d3911f 1-50
+Scripts/render-screenshots.swift
+  s_6323c589e4faf2::t_89c0ac10d3911f 47-49,60
+README.md
+  s_6323c589e4faf2::t_443d85fa0a7f4f 19,144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae95aac197c0386140a3c7793d16470f40884a35",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
