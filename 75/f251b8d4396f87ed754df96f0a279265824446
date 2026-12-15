@@ -1,0 +1,27 @@
+README.md
+  s_6323c589e4faf2::t_76213d7e621e8d 6-7,18-19,64
+ClaudeCook/MenuContent.swift
+  s_6323c589e4faf2::t_eb94b3cb81d489 13,67,89
+  s_6323c589e4faf2::t_76213d7e621e8d 11,37,56
+  s_6323c589e4faf2::t_6afdd70e81a477 7-8,10,12,14-26,28,30-36,39,41-44,48-49,57-60,62,64-65,70,78,83-88,90-91,96
+Scripts/render-screenshots.swift
+  s_6323c589e4faf2::t_76213d7e621e8d 60-62,65-68
+project.yml
+  s_6323c589e4faf2::t_a7f83b4d284e0b 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "75f251b8d4396f87ed754df96f0a279265824446",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
