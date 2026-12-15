@@ -3,9 +3,9 @@
 A menu bar switch that keeps a MacBook awake with the lid closed.
 
 <p>
-  <img src="docs/off.png" width="280" alt="The menu panel with the switch off">
-  <img src="docs/on.png" width="280" alt="The menu panel with the switch on, warning not to put the Mac in a bag">
-  <img src="docs/on-dark.png" width="280" alt="The menu panel with the switch on, in dark mode">
+  <img src="docs/off.png" width="340" alt="The menu panel with the switch off">
+  <img src="docs/on.png" width="340" alt="The menu panel with the switch on, warning not to put the Mac in a bag">
+  <img src="docs/on-dark.png" width="340" alt="The menu panel with the switch on, in dark mode">
 </p>
 
 macOS has no setting for this. The switch runs `pmset -a disablesleep 1` (and `0` to
@@ -35,7 +35,7 @@ This builds the app, copies it to `/Applications` and opens it.
 <you> ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
 ```
 
-<img src="docs/permission.png" width="280" alt="The menu panel offering the Allow button">
+<img src="docs/permission.png" width="340" alt="The menu panel offering the Allow button">
 
 The rule lets your user run exactly those two commands without a password, and nothing
 else. To remove it: `sudo rm /etc/sudoers.d/lid-awake`.
@@ -50,5 +50,5 @@ xcodegen generate
 xcodebuild -project LidAwake.xcodeproj -scheme LidAwake -destination 'platform=macOS' -derivedDataPath build build
 ```
 
-The pictures above are drawn from the app's own menu view by
+The pictures above are the app's own menu view, captured over a stand-in wallpaper by
 `Scripts/render-screenshots.sh`; run it again after changing the menu.

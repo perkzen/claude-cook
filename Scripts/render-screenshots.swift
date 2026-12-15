@@ -2,8 +2,9 @@
 // Run through Scripts/render-screenshots.sh.
 //
 // It compiles the app's real `MenuContent` against the stand-in `SleepState`
-// below, so the pictures need neither root nor a changed power setting, and
-// the window is drawn offscreen, so they need no screen-recording permission.
+// below, so the pictures need neither root nor a changed power setting. The
+// window sits outside every display and the tool captures only its own
+// window, so nothing flashes and no screen-recording permission is needed.
 
 import AppKit
 import SwiftUI
@@ -56,38 +57,54 @@ struct RenderScreenshots {
     }
 
     static func render(_ content: some View, appearance: NSAppearance.Name) throws -> Data {
-        let panel = content
-            .background(Color(nsColor: .windowBackgroundColor))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.separator))
+        // The menu bar panel is itself glass over the desktop, so the picture
+        // gives it a stand-in wallpaper to sit on.
+        let scene = content
+            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+            .padding(28)
+            .background(
+                LinearGradient(
+                    colors: [.indigo, .purple, .orange],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                )
+            )
             .environment(\.controlActiveState, .key)
-        let host = NSHostingView(rootView: panel)
+        let host = NSHostingView(rootView: scene)
         let window = KeyWindow(
             contentRect: NSRect(origin: .zero, size: host.fittingSize),
             styleMask: .borderless, backing: .buffered, defer: false
         )
         window.appearance = NSAppearance(named: appearance)
-        window.isOpaque = false
-        window.backgroundColor = .clear
         window.contentView = host
-        // Shown so the controls lay out and draw, but parked outside every
+        // Shown so the window server composites it, but parked outside every
         // display so nothing flashes on screen.
         window.setFrameOrigin(NSPoint(x: -10_000, y: -10_000))
         window.orderFrontRegardless()
-        RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+        RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+        defer { window.orderOut(nil) }
 
-        guard let bitmap = NSBitmapImageRep(
-            bitmapDataPlanes: nil,
-            pixelsWide: Int(host.bounds.width * 2), pixelsHigh: Int(host.bounds.height * 2),
-            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
-        ) else { throw CocoaError(.fileWriteUnknown) }
-        bitmap.size = host.bounds.size
-        host.cacheDisplay(in: host.bounds, to: bitmap)
-        window.orderOut(nil)
-        guard let png = bitmap.representation(using: .png, properties: [:]) else {
+        guard let image = capture(windowNumber: CGWindowID(window.windowNumber)) else {
             throw CocoaError(.fileWriteUnknown)
         }
+        guard let png = NSBitmapImageRep(cgImage: image)
+            .representation(using: .png, properties: [:])
+        else { throw CocoaError(.fileWriteUnknown) }
         return png
+    }
+
+    /// Glass is composited by the window server, so drawing the view into a
+    /// bitmap leaves it out; the picture has to come from the window server.
+    /// A process may capture its own windows without screen-recording
+    /// permission. `CGWindowListCreateImage` is hidden from Swift in current
+    /// SDKs but still exported, hence the lookup by name.
+    static func capture(windowNumber: CGWindowID) -> CGImage? {
+        typealias Capture = @convention(c) (CGRect, UInt32, CGWindowID, UInt32) -> Unmanaged<CGImage>?
+        guard let symbol = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGWindowListCreateImage")
+        else { return nil }
+        let capture = unsafeBitCast(symbol, to: Capture.self)
+        let includingWindow: UInt32 = 1 << 3
+        let boundsIgnoreFraming: UInt32 = 1 << 0
+        return capture(.null, includingWindow, windowNumber, boundsIgnoreFraming)?
+            .takeRetainedValue()
     }
 }
