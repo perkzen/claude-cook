@@ -1,0 +1,31 @@
+.gitignore
+  s_9ec092b2a55689::t_f30c7d4fd37b19 9
+ClaudeCook/ClaudeCookApp.swift
+  s_9ec092b2a55689::t_8d803dab737773 4
+ClaudeCook/SleepControl.swift
+  s_9ec092b2a55689::t_5509f1e7cb977d 8
+README.md
+  s_9ec092b2a55689::t_291f499d37ab6a 1,32,41,50
+Scripts/install-release.sh
+  s_9ec092b2a55689::t_e88ee6cb8174ca 7,10-13
+Scripts/render-screenshots.sh
+  s_9ec092b2a55689::t_295e9823f36ad0 8
+project.yml
+  s_9ec092b2a55689::t_bd60c05bf0b0e6 1,18,22,25-27,34,46,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a5a503c3faf1189370fb531923873ab14c27ba1",
+  "prompts": {},
+  "sessions": {
+    "s_9ec092b2a55689": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298d989e-e20b-4722-95a0-d7b9ebd42d09",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
