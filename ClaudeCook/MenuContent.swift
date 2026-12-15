@@ -7,13 +7,6 @@ struct MenuContent: View {
         VStack(alignment: .leading, spacing: 12) {
             header
 
-            if state.isSleepDisabled {
-                Label("Your Mac stays awake on battery, even after you quit. Turn this off before packing it.", systemImage: "bag")
-                    .font(.callout)
-                    .foregroundStyle(.primary.opacity(0.74))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
             if state.needsPermission {
                 permission
             }
@@ -60,9 +53,9 @@ struct MenuContent: View {
                 .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(.black.opacity(0.08)))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Stay awake")
+                Text("Let Claude cook")
                     .font(.system(size: 16, weight: .semibold))
-                Text(state.isSleepDisabled ? "Even with the lid closed" : "Sleeps as usual")
+                Text(state.isSleepDisabled ? "Cooking with the lid closed" : "Mac sleeps as usual")
                     .font(.subheadline)
                     .foregroundStyle(.primary.opacity(0.74))
             }

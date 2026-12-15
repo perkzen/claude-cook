@@ -13,7 +13,7 @@ you change the setting from a terminal.
 
 While it is on, the Mac does not sleep at all, on battery or power, and the setting
 stays active after you quit Claude Cook. A bag can trap heat while work continues.
-Turn off **Stay awake** and let your Mac sleep before packing it.
+Turn off **Let Claude cook** and let your Mac sleep before packing it.
 
 [View the cooking state in light mode](docs/on.png)
 
@@ -34,7 +34,7 @@ The [formula](https://github.com/perkzen/homebrew-tap) installs XcodeGen and bui
 
 To update, quit Claude Cook, run `brew upgrade perkzen/tap/claude-cook`, then run `claude-cook`.
 
-To uninstall, turn off **Stay awake** and **Launch at login**, then quit the app. Run `brew uninstall claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
+To uninstall, turn off **Let Claude cook** and **Launch at login**, then quit the app. Run `brew uninstall claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
 
 ### Drag and drop (DMG)
 
@@ -42,7 +42,7 @@ No Xcode or Homebrew required.
 
 1. Download the DMG from [GitHub Releases](https://github.com/perkzen/claude-cook/releases/latest).
 2. Open it and drag Claude Cook to Applications.
-3. Eject the disk image and open Claude Cook from Applications. Look for the pixel mascot in the menu bar. The chef hat means **Stay awake** is on.
+3. Eject the disk image and open Claude Cook from Applications. Look for the pixel mascot in the menu bar. The chef hat means **Let Claude cook** is on.
 
 This build is ad hoc signed and has no Apple notarization. macOS may block the downloaded app. You can also build from source below.
 
