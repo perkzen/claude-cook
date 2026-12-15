@@ -1,0 +1,36 @@
+Scripts/package-release.sh
+  s_6323c589e4faf2::t_d6d19fec8ef396 1-17
+project.yml
+  s_6323c589e4faf2::t_543e55767baac6 12,36
+Scripts/dmg-settings.py
+  s_6323c589e4faf2::t_d6d19fec8ef396 1-10
+ClaudeCook/Mascot.swift
+  s_6323c589e4faf2::t_543e55767baac6 1-25,29,31-43
+  s_6323c589e4faf2::t_c4264baf270a40 26-28,30
+Scripts/render-screenshots.sh
+  s_6323c589e4faf2::t_c4264baf270a40 7
+  s_6323c589e4faf2::t_543e55767baac6 8-9
+ClaudeCook/ClaudeCookApp.swift
+  s_6323c589e4faf2::t_543e55767baac6 6,12-14,20-35
+  s_6323c589e4faf2::t_5acf2e8c75fdf7 36-37
+ClaudeCook/MenuContent.swift
+  s_6323c589e4faf2::t_543e55767baac6 44,52
+README.md
+  s_6323c589e4faf2::t_c1186245513e5b 16-17,21-30,65-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d3b70bed6d372e1ef8c8944da1fe986359766eef",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
