@@ -21,6 +21,21 @@ Turn off the switch next to **Claude cooking** and let your Mac sleep before pac
 
 Requires macOS 26 or later. Supports Apple silicon and Intel.
 
+### Build from source with Apple Command Line Tools
+
+If macOS blocks the downloaded app, you can compile the Swift source locally. This option needs Apple Command Line Tools 26 or later. Run `xcode-select --install` if they are missing and wait for installation to finish. Full Xcode, Homebrew and XcodeGen are optional for this method.
+
+Quit any running copy before starting. From a directory where you want to keep the project, run
+
+```sh
+git clone https://github.com/perkzen/claude-cook.git
+cd claude-cook
+./Scripts/build-local.sh
+open "build/Local/Claude Cook.app"
+```
+
+The app runs from the project folder. This leaves any existing copy in Applications untouched. The local build is ad hoc signed for your Mac. It does not notarize the downloadable app or change Gatekeeper settings.
+
 ### Homebrew cask (no Xcode required)
 
 On macOS 26 or later, install the prebuilt app into Applications with [Homebrew](https://brew.sh).
@@ -59,7 +74,7 @@ No Xcode or Homebrew required.
 
 This build is ad hoc signed and has no Apple notarization. macOS may block the downloaded app. You can also build from source below.
 
-## Build locally
+## Build and install with Xcode
 
 Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
