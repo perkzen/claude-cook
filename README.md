@@ -3,9 +3,8 @@
 A menu bar switch that keeps a MacBook awake with the lid closed.
 
 <p>
-  <img src="docs/off.png" width="340" alt="The menu panel with the switch off">
-  <img src="docs/on.png" width="340" alt="The menu panel with the switch on, warning not to put the Mac in a bag">
-  <img src="docs/on-dark.png" width="340" alt="The menu panel with the switch on, in dark mode">
+  <img src="docs/off.png" width="48%" alt="Waiting in light mode with normal sleep enabled">
+  <img src="docs/on-dark.png" width="48%" alt="Cooking in dark mode with Stay awake enabled">
 </p>
 
 macOS has no setting for this. The switch runs `pmset -a disablesleep 1` (and `0` to
@@ -15,6 +14,8 @@ you change the setting from a terminal.
 While it is on, the Mac does not sleep at all, on battery or power, and the setting
 stays active after you quit Claude Cook. A bag can trap heat while work continues.
 Turn off **Stay awake** and let your Mac sleep before packing it.
+
+[View the cooking state in light mode](docs/on.png)
 
 ## Install
 
@@ -60,7 +61,7 @@ xcodegen generate
 xcodebuild -project ClaudeCook.xcodeproj -scheme ClaudeCook -destination 'platform=macOS' -derivedDataPath build build
 ```
 
-The pictures above are the app's own menu view, captured over a stand-in wallpaper by
+The pictures above are the app's own menu view, rendered on neutral backgrounds by
 `Scripts/render-screenshots.sh`; run it again after changing the menu.
 
 To build and verify a drag-and-drop DMG, run `Scripts/package-release.sh`. It installs dmgbuild in a local Python virtual environment under `build/`.

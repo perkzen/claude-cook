@@ -57,17 +57,15 @@ struct RenderScreenshots {
     }
 
     static func render(_ content: some View, appearance: NSAppearance.Name) throws -> Data {
-        // The menu bar panel is itself glass over the desktop, so the picture
-        // gives it a stand-in wallpaper to sit on.
+        let backdrop = appearance == .darkAqua
+            ? Color(red: 0.13, green: 0.14, blue: 0.15)
+            : Color(red: 0.91, green: 0.90, blue: 0.87)
         let scene = content
             .glassEffect(.regular, in: .rect(cornerRadius: 18))
-            .padding(28)
-            .background(
-                LinearGradient(
-                    colors: [.indigo, .purple, .orange],
-                    startPoint: .topLeading, endPoint: .bottomTrailing
-                )
-            )
+            .shadow(color: .black.opacity(0.13), radius: 10, y: 5)
+            .frame(minHeight: 195)
+            .padding(32)
+            .background(backdrop)
             .environment(\.controlActiveState, .key)
         let host = NSHostingView(rootView: scene)
         let window = KeyWindow(
