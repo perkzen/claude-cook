@@ -1,0 +1,24 @@
+README.md
+  s_6323c589e4faf2::t_341cdfb875aa4c 19,66,68
+ClaudeCook/Mascot.swift
+  s_6323c589e4faf2::t_988d50d73c7001 5,33-38,43-45,47-51,53-82
+  s_6323c589e4faf2::t_341cdfb875aa4c 39-42,52
+ClaudeCook/MenuContent.swift
+  s_6323c589e4faf2::t_988d50d73c7001 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ffe7c8e8c66ea3034acdcdfff2b10bbcb149fa10",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
