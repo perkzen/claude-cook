@@ -1,0 +1,28 @@
+project.yml
+  s_6323c589e4faf2::t_191d86d81d516b 12-13
+Scripts/installer-art.swift
+  s_6323c589e4faf2::t_77b9424af1fa4f 52,87
+  s_6323c589e4faf2::t_9ae62e3480421b 1-51,53-86,88-96
+README.md
+  s_6323c589e4faf2::t_c5c19af6dce2ce 68-71
+Scripts/package-release.sh
+  s_6323c589e4faf2::t_191d86d81d516b 4-8,14-16,18,26-31
+Scripts/dmg-settings.py
+  s_6323c589e4faf2::t_191d86d81d516b 4,6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "adca4d395949c913b266a6348972d9ebd8b828ce",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
