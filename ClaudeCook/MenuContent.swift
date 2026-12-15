@@ -46,7 +46,7 @@ struct MenuContent: View {
     private var header: some View {
         HStack(spacing: 12) {
             PanelMascot(cooking: state.isSleepDisabled)
-                .offset(y: state.isSleepDisabled ? -2 : -4.5)
+                .offset(y: -2)
                 .frame(width: 72, height: 72)
                 .background(Color(red: 1, green: 0.95, blue: 0.85).gradient,
                             in: RoundedRectangle(cornerRadius: 16))

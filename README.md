@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/off.png" width="48%" alt="Let Claude cook is off. Claude sleeps as usual.">
+  <img src="docs/off.png" width="48%" alt="Claude sleeps in a blue nightcap with the switch off.">
   <img src="docs/on-dark.png" width="48%" alt="Claude cooking with the lid closed. The switch is on.">
 </p>
 
@@ -63,9 +63,9 @@ This puts the same unnotarized app as the DMG in Applications. Choose either the
 Start a task, click the mascot, and flip **Let Claude cook**. If the panel asks for approval, click **Allow…**, authenticate, then flip the switch again.
 
 - **Chef hat on** means your Mac stays awake, even on battery. You can close the lid.
-- **Chef hat off** means normal sleep settings apply. Flip the switch back when the work is done.
+- **Nightcap on** means normal sleep settings apply. Flip the switch back when the work is done.
 
-The switch affects the whole Mac. Claude Cook doesn’t connect to Claude or track your jobs, so it won’t switch itself off when a task finishes. You can enable **Launch at login** in the panel. The mascot also follows your Mac’s **Reduce Motion** setting.
+The switch affects the whole Mac. Claude Cook doesn’t connect to Claude or track your jobs, so it won’t switch itself off when a task finishes. You can enable **Launch at login** in the panel. When you flip the switch, Claude swaps his nightcap for a chef’s hat. With **Reduce Motion** enabled, the hats change instantly and the mascot stays still.
 
 > [!IMPORTANT]
 > **Quitting Claude Cook leaves the sleep setting in place.** Switch it off before putting your Mac in a bag. A running Mac can drain its battery and trap heat inside the bag.
