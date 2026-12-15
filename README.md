@@ -17,7 +17,7 @@
 
 <p align="center">
   <img src="docs/off.png" width="48%" alt="Let Claude cook is off. Claude sleeps as usual.">
-  <img src="docs/on-dark.png" width="48%" alt="Claude cooking is on. The Mac stays awake with the lid closed.">
+  <img src="docs/on-dark.png" width="48%" alt="Claude cooking with the lid closed. The switch is on.">
 </p>
 
 ## Install

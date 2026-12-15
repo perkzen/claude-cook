@@ -55,7 +55,7 @@ struct MenuContent: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(state.isSleepDisabled ? "Claude cooking" : "Let Claude cook")
                     .font(.system(size: 16, weight: .semibold))
-                Text(state.isSleepDisabled ? "Awake with the lid closed" : "Claude sleeps as usual")
+                Text(state.isSleepDisabled ? "with the lid closed" : "Claude sleeps as usual")
                     .font(.subheadline)
                     .foregroundStyle(.primary.opacity(0.74))
             }
