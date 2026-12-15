@@ -1,0 +1,23 @@
+ClaudeCook/MenuContent.swift
+  s_6323c589e4faf2::t_a5aa7a8a58f3a1 56,58
+README.md
+  s_6323c589e4faf2::t_d34d052f4b458c 16,37,45
+project.yml
+  s_6323c589e4faf2::t_ecbb87bcdceaf5 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eb4c2435a9d1029758ae2a7b7af635d74c51e867",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
