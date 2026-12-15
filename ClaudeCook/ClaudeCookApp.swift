@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct LidAwakeApp: App {
+struct ClaudeCookApp: App {
     @State private var state = SleepState()
 
     var body: some Scene {

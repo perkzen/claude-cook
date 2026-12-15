@@ -4,10 +4,10 @@ set -eu
 cd "$(dirname "$0")/.."
 
 xcodegen generate
-xcodebuild -project LidAwake.xcodeproj -scheme LidAwake -configuration Release \
+xcodebuild -project ClaudeCook.xcodeproj -scheme ClaudeCook -configuration Release \
   -destination 'platform=macOS' -derivedDataPath build build
 
-osascript -e 'quit app "Lid Awake"' 2>/dev/null || true
-rm -rf "/Applications/Lid Awake.app"
-cp -R "build/Build/Products/Release/Lid Awake.app" /Applications/
-open "/Applications/Lid Awake.app"
+osascript -e 'quit app "Claude Cook"' 2>/dev/null || true
+rm -rf "/Applications/Claude Cook.app"
+cp -R "build/Build/Products/Release/Claude Cook.app" /Applications/
+open "/Applications/Claude Cook.app"

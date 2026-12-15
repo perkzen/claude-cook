@@ -1,4 +1,4 @@
-name: LidAwake
+name: ClaudeCook
 options:
   bundleIdPrefix: com.domenperko
   deploymentTarget:
@@ -15,23 +15,23 @@ settings:
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
 
 targets:
-  LidAwake:
+  ClaudeCook:
     type: application
     platform: macOS
     sources:
-      - LidAwake
+      - ClaudeCook
     settings:
       base:
-        PRODUCT_NAME: Lid Awake
-        PRODUCT_MODULE_NAME: LidAwake
-        PRODUCT_BUNDLE_IDENTIFIER: com.domenperko.LidAwake
+        PRODUCT_NAME: Claude Cook
+        PRODUCT_MODULE_NAME: ClaudeCook
+        PRODUCT_BUNDLE_IDENTIFIER: com.domenperko.ClaudeCook
         # Signed to run locally. Not sandboxed: the app runs `sudo pmset`,
         # which the sandbox forbids.
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
         GENERATE_INFOPLIST_FILE: NO
     info:
-      path: LidAwake/Info.plist
+      path: ClaudeCook/Info.plist
       properties:
         CFBundleName: "$(PRODUCT_NAME)"
         CFBundleDisplayName: "$(PRODUCT_NAME)"
@@ -43,9 +43,9 @@ targets:
         LSUIElement: true
 
 schemes:
-  LidAwake:
+  ClaudeCook:
     build:
       targets:
-        LidAwake: all
+        ClaudeCook: all
     run:
       config: Debug

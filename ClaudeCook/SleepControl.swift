@@ -5,7 +5,7 @@ import Foundation
 /// Writing needs root. The app never asks for a password to toggle: it runs
 /// `sudo -n`, which succeeds only once the sudoers rule below is installed.
 enum SleepControl {
-    static let sudoersPath = "/etc/sudoers.d/lid-awake"
+    static let sudoersPath = "/etc/sudoers.d/claude-cook"
 
     enum Failure: Error {
         /// `sudo -n` was refused: the sudoers rule is not installed.
