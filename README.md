@@ -11,28 +11,31 @@
 
 <p align="center">
   <a href="#install"><strong>Install with Homebrew</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/perkzen/claude-cook/releases/latest">Download DMG</a> &nbsp; · &nbsp;
+  <a href="https://github.com/perkzen/claude-cook/releases/latest">Download DMG &amp; release notes</a> &nbsp; · &nbsp;
   <a href="#permission">How permissions work</a>
 </p>
 
 <p align="center">
-  <img src="docs/claude-cook.gif" width="100%" alt="Claude Cook in light and dark mode. Claude wakes up, swaps his nightcap for a chef’s hat, flips an egg, and goes back to sleep.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/on.png">
+    <img src="docs/claude-cook.gif" width="100%" alt="Claude Cook in light and dark mode. Claude wakes up, swaps his nightcap for a chef’s hat, flips an egg, and goes back to sleep.">
+  </picture>
 </p>
 
 ## Install
 
 **macOS 26 or later** · Apple silicon and Intel · No Claude account required
 
-With [Homebrew](https://brew.sh) and Apple Command Line Tools installed, run the following to build Claude Cook from source and open it.
+Choose one install method to avoid duplicate copies. If you have [Homebrew](https://brew.sh) and Apple Command Line Tools, build the latest release from source and open it with these commands. On macOS 27, use Xcode 27 with matching Command Line Tools. The formula doesn’t require XcodeGen.
 
 ```sh
 brew install --formula perkzen/tap/claude-cook
 claude-cook
 ```
 
-Look for the pixel chef in your menu bar. There’s no Dock icon. The [formula](https://github.com/perkzen/homebrew-tap/blob/main/Formula/claude-cook.rb) keeps the app inside Homebrew and leaves Applications untouched.
+Look for the mascot in your menu bar. He wears a blue nightcap when the switch is off. There’s no Dock icon. The [formula](https://github.com/perkzen/homebrew-tap/blob/main/Formula/claude-cook.rb) keeps the app inside Homebrew and leaves Applications untouched.
 
-**Homebrew says Xcode is outdated?** [Build directly with Command Line Tools](#build-from-source-with-apple-command-line-tools). The script works with version 26 or later, even when Homebrew requires newer tools.
+**Homebrew says Xcode or Command Line Tools are outdated?** Homebrew checks both before it starts a source build. On macOS 27, update Command Line Tools to 27 or later in **System Settings → General → Software Update**. If Xcode is installed, update it separately. You can also [run the build script directly](#build-from-source-with-apple-command-line-tools) without Homebrew.
 
 <details>
 <summary><strong>Drag and drop the DMG</strong> · No developer tools needed</summary>
@@ -53,7 +56,7 @@ brew install --cask perkzen/tap/claude-cook
 open -a "Claude Cook"
 ```
 
-This puts the same unnotarized app as the DMG in Applications. Choose either the cask or the formula to avoid duplicate copies.
+The [cask](https://github.com/perkzen/homebrew-tap/blob/main/Casks/claude-cook.rb) installs the prebuilt DMG into Applications. Apple hasn’t notarized this build, so macOS may block the first launch. The formula above compiles the app locally.
 
 </details>
 
@@ -61,10 +64,14 @@ This puts the same unnotarized app as the DMG in Applications. Choose either the
 
 Start a task, click the mascot, and flip **Let Claude cook**. If the panel asks for approval, click **Allow…**, authenticate, then flip the switch again.
 
-- **Chef hat on** means your Mac stays awake, even on battery. You can close the lid.
-- **Nightcap on** means normal sleep settings apply. Flip the switch back when the work is done.
+| In the menu bar | In the panel | What your Mac does |
+| --- | --- | --- |
+| Nightcap | **Let Claude cook** · Claude sleeps as usual | Follows your normal sleep settings. |
+| Chef’s hat | **Claude cooking** · with the lid closed | Stays awake with the lid closed, even on battery. |
 
-The switch affects the whole Mac. Claude Cook doesn’t connect to Claude or track your jobs, so it won’t switch itself off when a task finishes. You can enable **Launch at login** in the panel. When you flip the switch, Claude swaps his nightcap for a chef’s hat. With **Reduce Motion** enabled, the hats change instantly and the mascot stays still.
+The switch applies to the whole Mac. Claude Cook doesn’t connect to Claude, monitor coding agents, or detect when a job finishes. **Turn it off yourself when the work is done.** There’s no timer or low-battery cutoff.
+
+Enable **Launch at login** to open the app automatically. With **Reduce Motion** enabled, the mascot switches hats instantly and stays still.
 
 > [!IMPORTANT]
 > **Quitting Claude Cook leaves the sleep setting in place.** Switch it off before putting your Mac in a bag. A running Mac can drain its battery and trap heat inside the bag.
@@ -117,7 +124,7 @@ If you no longer use the Homebrew tap, run `brew untap perkzen/tap`.
 
 ## Build from source with Apple Command Line Tools
 
-Install Command Line Tools 26 or later with `xcode-select --install` if needed. Quit any other copy, then run these commands from the directory where you want to keep the project.
+The script uses the Swift compiler selected by `xcrun`. Standalone Command Line Tools 26.6 worked in testing. With the 27.3 tools, use full Xcode for the SwiftUI macros. Quit any running copy before building.
 
 ```sh
 git clone https://github.com/perkzen/claude-cook.git
@@ -126,7 +133,14 @@ cd claude-cook
 open "build/Local/Claude Cook.app"
 ```
 
-The [build script](Scripts/build-local.sh) compiles Swift locally and signs the app for your Mac. It leaves Applications and Gatekeeper settings untouched. Full Xcode and XcodeGen are optional for this path.
+The [build script](Scripts/build-local.sh) builds the current `main` branch and leaves Applications and Gatekeeper settings untouched.
+
+**Missing `SwiftUIMacros`?** Install Xcode, open it once to finish setup, then run the following from the project directory. This selects Xcode for one build without changing your system-wide settings.
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer ./Scripts/build-local.sh
+open "build/Local/Claude Cook.app"
+```
 
 <details>
 <summary><strong>Development and release packaging</strong></summary>
