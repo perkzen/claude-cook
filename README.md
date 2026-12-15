@@ -65,3 +65,7 @@ The pictures above are the app's own menu view, rendered on neutral backgrounds 
 `Scripts/render-screenshots.sh`; run it again after changing the menu.
 
 To build and verify a drag-and-drop DMG, run `Scripts/package-release.sh`. It installs dmgbuild in a local Python virtual environment under `build/`.
+
+The installer artwork is drawn by `Scripts/installer-art.swift` at standard and Retina resolutions. Finder supplies the draggable icons.
+
+For a notarized build, set `DEVELOPER_ID` to an installed Developer ID Application signing identity and `NOTARY_PROFILE` to a saved notarytool Keychain profile before running the packaging script. This submits the signed disk image to Apple and staples the ticket. Leaving both unset makes an ad hoc local build.

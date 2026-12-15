@@ -1,10 +1,10 @@
 files = ["build/Build/Products/Release/Claude Cook.app"]
 symlinks = {"Applications": "/Applications"}
 icon = "ClaudeCook/Chef.icns"
-window_rect = ((300, 240), (540, 300))
+window_rect = ((300, 240), (760, 400))
 icon_size = 108
-icon_locations = {"Claude Cook.app": (140, 135), "Applications": (400, 135)}
-background = "#f6f1e7"
+icon_locations = {"Claude Cook.app": (222, 187), "Applications": (538, 187)}
+background = "build/kitchen.png"
 show_toolbar = False
 show_status_bar = False
 show_pathbar = False
