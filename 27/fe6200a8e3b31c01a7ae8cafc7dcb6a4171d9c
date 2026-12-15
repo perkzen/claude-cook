@@ -1,0 +1,37 @@
+LidAwake/SleepState.swift
+  s_9ec092b2a55689::t_b6e83485028c3f 42,44,55-62
+  s_9ec092b2a55689::t_e3d21a0e9de715 51
+  s_9ec092b2a55689::t_31ff4571c34d2e 39-41
+  s_9ec092b2a55689::t_d442b1f37c3e16 43
+  s_9ec092b2a55689::t_6bb8e7e74ca043 45-50
+  s_9ec092b2a55689::t_05c3e36c545d46 52-54
+  s_9ec092b2a55689::t_6d88ad46a27e46 63-65
+.gitignore
+  s_9ec092b2a55689::t_be008351c96520 1-9
+LidAwake/LidAwakeApp.swift
+  s_9ec092b2a55689::t_ba772273ebafb6 1-64
+LidAwake/SleepControl.swift
+  s_9ec092b2a55689::t_9787e1ce1e3bc2 1-102
+README.md
+  s_9ec092b2a55689::t_c4bcdd2eed8d14 1-43
+Scripts/install-release.sh
+  s_9ec092b2a55689::t_16e1c016087acc 1-13
+project.yml
+  s_9ec092b2a55689::t_7ba56ae3da65e1 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "27fe6200a8e3b31c01a7ae8cafc7dcb6a4171d9c",
+  "prompts": {},
+  "sessions": {
+    "s_9ec092b2a55689": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298d989e-e20b-4722-95a0-d7b9ebd42d09",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
