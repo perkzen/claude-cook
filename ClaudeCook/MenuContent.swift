@@ -53,9 +53,9 @@ struct MenuContent: View {
                 .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(.black.opacity(0.08)))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Let Claude cook")
+                Text(state.isSleepDisabled ? "Claude cooking" : "Let Claude cook")
                     .font(.system(size: 16, weight: .semibold))
-                Text(state.isSleepDisabled ? "Cooking with the lid closed" : "Mac sleeps as usual")
+                Text(state.isSleepDisabled ? "Awake with the lid closed" : "Claude sleeps as usual")
                     .font(.subheadline)
                     .foregroundStyle(.primary.opacity(0.74))
             }
