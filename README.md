@@ -21,6 +21,23 @@ Turn off the switch next to **Claude cooking** and let your Mac sleep before pac
 
 Requires macOS 26 or later. Supports Apple silicon and Intel.
 
+### Homebrew formula (build from source)
+
+The formula runs [the local Swift build script](https://github.com/perkzen/claude-cook/blob/main/Scripts/build-local.sh). Apple Command Line Tools 26 or later are sufficient for the script. It needs neither full Xcode nor XcodeGen.
+
+Homebrew checks developer tools before running any source build. On macOS 27 it requires Command Line Tools 27 and, if installed, Xcode 27 or later. If Homebrew rejects older tools, you can [run the script directly](https://github.com/perkzen/claude-cook#build-from-source-with-apple-command-line-tools).
+
+```sh
+brew install --formula perkzen/tap/claude-cook
+claude-cook
+```
+
+The second command opens the menu bar app. Quit any other copy first. Homebrew keeps its copy outside Applications.
+
+To update, quit Claude Cook, run `brew upgrade --formula perkzen/tap/claude-cook`, then run `claude-cook`.
+
+To uninstall, turn off the main switch and **Launch at login**, then quit the app. Run `brew uninstall --formula claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
+
 ### Build from source with Apple Command Line Tools
 
 If macOS blocks the downloaded app, you can compile the Swift source locally. This option needs Apple Command Line Tools 26 or later. Run `xcode-select --install` if they are missing and wait for installation to finish. Full Xcode, Homebrew and XcodeGen are optional for this method.
@@ -48,21 +65,6 @@ open -a "Claude Cook"
 This installs the same ad hoc signed, unnotarized app as the DMG. macOS may block the first launch. Choose one installation method to avoid duplicate copies.
 
 Quit the app before updating with `brew upgrade --cask perkzen/tap/claude-cook`. To remove it, turn off the main switch and **Launch at login**, quit, then run `brew uninstall --cask claude-cook`.
-
-### Homebrew formula (build from source)
-
-Use this option if you have [Homebrew](https://brew.sh) and the full Xcode app. Use Xcode 26 or newer and Command Line Tools compatible with your macOS version. On macOS 27, Homebrew requires at least version 27 of both.
-
-```sh
-brew install --formula perkzen/tap/claude-cook
-claude-cook
-```
-
-The [formula](https://github.com/perkzen/homebrew-tap) installs XcodeGen and builds the tagged source locally. The second command opens the menu bar app. Quit any other copy first. Homebrew keeps its copy outside Applications.
-
-To update, quit Claude Cook, run `brew upgrade --formula perkzen/tap/claude-cook`, then run `claude-cook`.
-
-To uninstall, turn off the main switch and **Launch at login**, then quit the app. Run `brew uninstall --formula claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
 
 ### Drag and drop (DMG)
 
