@@ -17,7 +17,13 @@ identifier=$(setting PRODUCT_BUNDLE_IDENTIFIER)
 minimum=$(setting macOS)
 : "${version:?}" "${build:?}" "${identifier:?}" "${minimum:?}"
 
-xcrun --sdk macosx swiftc -O -swift-version 6 -default-isolation MainActor \
+# Swift macro plugins cannot start a second sandbox inside Homebrew's build sandbox.
+case "$*" in
+  --homebrew) set -- -Xfrontend -disable-sandbox ;;
+  "") set -- ;;
+  *) echo "Usage: $0 [--homebrew]" >&2; exit 2 ;;
+esac
+xcrun --sdk macosx swiftc "$@" -O -swift-version 6 -default-isolation MainActor \
   -target "$(uname -m)-apple-macosx$minimum" -module-name ClaudeCook \
   ClaudeCook/*.swift -o "$app/Contents/MacOS/Claude Cook"
 cp ClaudeCook/*.png ClaudeCook/Chef.icns "$app/Contents/Resources/"
