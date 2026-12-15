@@ -1,0 +1,23 @@
+LidAwake/MenuContent.swift
+  s_9ec092b2a55689::t_bde8be7bd62216 7-11,13-17,19-21,23-27,29,31-40,44,49-91
+README.md
+  s_9ec092b2a55689::t_1b2b4a0f3870f5 6-8,38,53
+Scripts/render-screenshots.swift
+  s_9ec092b2a55689::t_94d2ce92c8d900 5-7,60-70,72,79,83-84,86,89-91,94-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b941719f1cd1d4382b799c96c998d1f40139f1d",
+  "prompts": {},
+  "sessions": {
+    "s_9ec092b2a55689": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298d989e-e20b-4722-95a0-d7b9ebd42d09",
+        "model": "unknown"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
