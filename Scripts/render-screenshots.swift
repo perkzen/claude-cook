@@ -44,6 +44,9 @@ struct RenderScreenshots {
         app.setActivationPolicy(.accessory)
         let output = URL(fileURLWithPath: CommandLine.arguments[1])
 
+        #if DEMO
+        try renderDemo(output)
+        #else
         let shots: [(String, SleepState, NSAppearance.Name)] = [
             ("off", SleepState(), .aqua),
             ("on", SleepState(isSleepDisabled: true), .aqua),
@@ -54,6 +57,7 @@ struct RenderScreenshots {
             try render(MenuContent(state: state), appearance: appearance)
                 .write(to: output.appendingPathComponent("\(name).png"))
         }
+        #endif
     }
 
     static func render(_ content: some View, appearance: NSAppearance.Name) throws -> Data {

@@ -48,6 +48,9 @@ struct PanelMascot: View {
             .resizable()
             .interpolation(.none)
             .frame(width: 72, height: 63)
+            #if DEMO
+            .hidden() // The demo renderer draws each sprite onto the empty tile.
+            #endif
             .accessibilityHidden(true)
             .onDisappear { position = nil }
             .task(id: reduceMotion ? nil : cooking) {

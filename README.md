@@ -16,8 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/off.png" width="48%" alt="Claude sleeps in a blue nightcap with the switch off.">
-  <img src="docs/on-dark.png" width="48%" alt="Claude cooking with the lid closed. The switch is on.">
+  <img src="docs/claude-cook.gif" width="100%" alt="Claude Cook in light and dark mode. Claude wakes up, swaps his nightcap for a chef’s hat, flips an egg, and goes back to sleep.">
 </p>
 
 ## Install
@@ -142,6 +141,7 @@ xcodebuild -project ClaudeCook.xcodeproj -scheme ClaudeCook -destination 'platfo
 | Script | Purpose |
 | --- | --- |
 | [install-release.sh](Scripts/install-release.sh) | Build a release, replace the copy in Applications, and launch it. |
+| [render-demo.sh](Scripts/render-demo.sh) | Rebuild the animated panel comparison with Swift and FFmpeg. |
 | [render-screenshots.sh](Scripts/render-screenshots.sh) | Render the real SwiftUI panel with sample states, including [light mode while cooking](docs/on.png). |
 | [installer-art.swift](Scripts/installer-art.swift) | Draw the installer background at standard and Retina resolutions. |
 | [package-release.sh](Scripts/package-release.sh) | Build and verify a drag-and-drop DMG using a Python virtual environment under `build/`. |
