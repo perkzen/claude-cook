@@ -1,0 +1,21 @@
+ClaudeCook/MenuContent.swift
+  s_6323c589e4faf2::t_31b8187fa3f5cf 58
+README.md
+  s_6323c589e4faf2::t_31b8187fa3f5cf 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d1c58f91a84bc8f8cbc74104117b4bdbe8d2d2d6",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
