@@ -1,48 +1,124 @@
-# Claude Cook
-
-A menu bar switch that keeps a MacBook awake with the lid closed.
-
-<p>
-  <img src="docs/off.png" width="48%" alt="Waiting in light mode with normal sleep enabled">
-  <img src="docs/on-dark.png" width="48%" alt="Cooking in dark mode with Stay awake enabled">
+<p align="center">
+  <img src="docs/banner.png" width="100%" alt="Claude Cook — a pixel chef flipping an egg beside a closed MacBook in a midnight kitchen">
 </p>
 
-macOS has no setting for this. The switch runs `pmset -a disablesleep 1` (and `0` to
-turn it back off), and always shows the system's real state, so it stays correct if
-you change the setting from a terminal.
+<h1 align="center">Close the lid. Let Claude cook.</h1>
 
-While it is on, the Mac does not sleep at all, on battery or power, and the setting
-stays active after you quit Claude Cook. A bag can trap heat while work continues.
-Turn off the switch next to **Claude cooking** and let your Mac sleep before packing it.
+<p align="center">
+  A macOS menu bar switch that keeps your MacBook awake with the lid closed.<br>
+  For long builds, coding agents, and the download that’s been at 99% for an hour.
+</p>
 
-[View the cooking state in light mode](docs/on.png)
+<p align="center">
+  <a href="#install"><strong>Install with Homebrew</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/perkzen/claude-cook/releases/latest">Download DMG</a> &nbsp; · &nbsp;
+  <a href="#permission">How permissions work</a>
+</p>
+
+<p align="center">
+  <img src="docs/off.png" width="48%" alt="Let Claude cook is off. Claude sleeps as usual.">
+  <img src="docs/on-dark.png" width="48%" alt="Claude cooking is on. The Mac stays awake with the lid closed.">
+</p>
 
 ## Install
 
-Requires macOS 26 or later. Supports Apple silicon and Intel.
+**macOS 26 or later** · Apple silicon and Intel · No Claude account required
 
-### Homebrew formula (build from source)
-
-The formula runs [the local Swift build script](https://github.com/perkzen/claude-cook/blob/main/Scripts/build-local.sh). Apple Command Line Tools 26 or later are sufficient for the script. It needs neither full Xcode nor XcodeGen.
-
-Homebrew checks developer tools before running any source build. On macOS 27 it requires Command Line Tools 27 and, if installed, Xcode 27 or later. If Homebrew rejects older tools, you can [run the script directly](https://github.com/perkzen/claude-cook#build-from-source-with-apple-command-line-tools).
+With [Homebrew](https://brew.sh) and Apple Command Line Tools installed, run the following to build Claude Cook from source and open it.
 
 ```sh
 brew install --formula perkzen/tap/claude-cook
 claude-cook
 ```
 
-The second command opens the menu bar app. Quit any other copy first. Homebrew keeps its copy outside Applications.
+Look for the pixel chef in your menu bar. There’s no Dock icon. The [formula](https://github.com/perkzen/homebrew-tap/blob/main/Formula/claude-cook.rb) keeps the app inside Homebrew and leaves Applications untouched.
 
-To update, quit Claude Cook, run `brew upgrade --formula perkzen/tap/claude-cook`, then run `claude-cook`.
+**Homebrew says Xcode is outdated?** [Build directly with Command Line Tools](#build-from-source-with-apple-command-line-tools). The script works with version 26 or later, even when Homebrew requires newer tools.
 
-To uninstall, turn off the main switch and **Launch at login**, then quit the app. Run `brew uninstall --formula claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
+<details>
+<summary><strong>Drag and drop the DMG</strong> · No developer tools needed</summary>
 
-### Build from source with Apple Command Line Tools
+1. Download the DMG from the [latest release](https://github.com/perkzen/claude-cook/releases/latest).
+2. Open it and drag **Claude Cook** to **Applications**.
+3. Eject the disk image and open Claude Cook from Applications.
 
-If macOS blocks the downloaded app, you can compile the Swift source locally. This option needs Apple Command Line Tools 26 or later. Run `xcode-select --install` if they are missing and wait for installation to finish. Full Xcode, Homebrew and XcodeGen are optional for this method.
+The DMG and Homebrew cask contain the same ad hoc signed app. Apple hasn’t notarized it, so macOS may block the first launch. You can build from source instead.
 
-Quit any running copy before starting. From a directory where you want to keep the project, run
+</details>
+
+<details>
+<summary><strong>Install the prebuilt app with Homebrew Cask</strong></summary>
+
+```sh
+brew install --cask perkzen/tap/claude-cook
+open -a "Claude Cook"
+```
+
+This puts the same unnotarized app as the DMG in Applications. Choose either the cask or the formula to avoid duplicate copies.
+
+</details>
+
+## Let Claude cook
+
+Start a task, click the mascot, and flip **Let Claude cook**. If the panel asks for approval, click **Allow…**, authenticate, then flip the switch again.
+
+- **Chef hat on** means your Mac stays awake, even on battery. You can close the lid.
+- **Chef hat off** means normal sleep settings apply. Flip the switch back when the work is done.
+
+The switch affects the whole Mac. Claude Cook doesn’t connect to Claude or track your jobs, so it won’t switch itself off when a task finishes. You can enable **Launch at login** in the panel. The mascot also follows your Mac’s **Reduce Motion** setting.
+
+> [!IMPORTANT]
+> **Quitting Claude Cook leaves the sleep setting in place.** Switch it off before putting your Mac in a bag. A running Mac can drain its battery and trap heat inside the bag.
+
+## Permission
+
+Claude Cook uses the macOS `pmset` command to change system sleep settings. It reads the current setting at launch and whenever you open the panel.
+
+<details>
+<summary><strong>What does Allow… grant?</strong></summary>
+
+<p>
+  <img src="docs/permission.png" width="360" alt="One-time approval prompt with the Allow button">
+</p>
+
+With administrator approval, Claude Cook installs a rule at `/etc/sudoers.d/claude-cook`. Any process running as your user can then run these two commands as root without another password prompt.
+
+```text
+<you> ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
+```
+
+You can inspect the [permission code](ClaudeCook/SleepControl.swift) before granting access.
+
+</details>
+
+If you’ve already removed the app and your Mac still won’t sleep, restore normal sleep from Terminal.
+
+```sh
+sudo /usr/bin/pmset -a disablesleep 0
+```
+
+## Update or uninstall
+
+Quit Claude Cook before updating. Before uninstalling, **turn off the main switch and Launch at login**, then quit.
+
+| Installed with | Update | Uninstall |
+| --- | --- | --- |
+| Homebrew formula | `brew upgrade --formula perkzen/tap/claude-cook` | `brew uninstall --formula claude-cook` |
+| Homebrew cask | `brew upgrade --cask perkzen/tap/claude-cook` | `brew uninstall --cask claude-cook` |
+| DMG | Replace the app with the [latest release](https://github.com/perkzen/claude-cook/releases/latest) | Move Claude Cook from Applications to Trash |
+| Local build | Pull the latest source and rebuild | Move the app from `build/Local` to Trash |
+
+Removing the app leaves the permission rule behind. If you granted access, remove it separately after restoring normal sleep.
+
+```sh
+sudo rm /etc/sudoers.d/claude-cook
+```
+
+If you no longer use the Homebrew tap, run `brew untap perkzen/tap`.
+
+## Build from source with Apple Command Line Tools
+
+Install Command Line Tools 26 or later with `xcode-select --install` if needed. Quit any other copy, then run these commands from the directory where you want to keep the project.
 
 ```sh
 git clone https://github.com/perkzen/claude-cook.git
@@ -51,70 +127,29 @@ cd claude-cook
 open "build/Local/Claude Cook.app"
 ```
 
-The app runs from the project folder. This leaves any existing copy in Applications untouched. The local build is ad hoc signed for your Mac. It does not notarize the downloadable app or change Gatekeeper settings.
+The [build script](Scripts/build-local.sh) compiles Swift locally and signs the app for your Mac. It leaves Applications and Gatekeeper settings untouched. Full Xcode and XcodeGen are optional for this path.
 
-### Homebrew cask (no Xcode required)
+<details>
+<summary><strong>Development and release packaging</strong></summary>
 
-On macOS 26 or later, install the prebuilt app into Applications with [Homebrew](https://brew.sh).
-
-```sh
-brew install --cask perkzen/tap/claude-cook
-open -a "Claude Cook"
-```
-
-This installs the same ad hoc signed, unnotarized app as the DMG. macOS may block the first launch. Choose one installation method to avoid duplicate copies.
-
-Quit the app before updating with `brew upgrade --cask perkzen/tap/claude-cook`. To remove it, turn off the main switch and **Launch at login**, quit, then run `brew uninstall --cask claude-cook`.
-
-### Drag and drop (DMG)
-
-No Xcode or Homebrew required.
-
-1. Download the DMG from [GitHub Releases](https://github.com/perkzen/claude-cook/releases/latest).
-2. Open it and drag Claude Cook to Applications.
-3. Eject the disk image and open Claude Cook from Applications. Look for the pixel mascot in the menu bar. When the heading reads **Claude cooking**, your Mac stays awake with the lid closed.
-
-This build is ad hoc signed and has no Apple notarization. macOS may block the downloaded app. You can also build from source below.
-
-## Build and install with Xcode
-
-Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
-
-```sh
-Scripts/install-release.sh
-```
-
-This builds the app, copies it to `/Applications` and opens it.
-
-## Permission
-
-`pmset disablesleep` needs root. The first time you flip the switch, the menu offers
-**Allow…**, which asks for your password once and installs `/etc/sudoers.d/claude-cook`:
-
-```
-<you> ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
-```
-
-<img src="docs/permission.png" width="340" alt="The menu panel offering the Allow button">
-
-The rule lets your user run exactly those two commands without a password, and nothing
-else. To remove it: `sudo rm /etc/sudoers.d/claude-cook`.
-
-## Development
-
-`project.yml` is the source of truth; the Xcode project and `Info.plist` are generated
-and not committed.
+For Xcode development, install [XcodeGen](https://github.com/yonaskolb/XcodeGen) with `brew install xcodegen`. Edit [project.yml](project.yml) to change the project configuration. XcodeGen generates the Xcode project and Info.plist.
 
 ```sh
 xcodegen generate
 xcodebuild -project ClaudeCook.xcodeproj -scheme ClaudeCook -destination 'platform=macOS' -derivedDataPath build build
 ```
 
-The pictures above are the app's own menu view, rendered on neutral backgrounds by
-`Scripts/render-screenshots.sh`; run it again after changing the menu.
+| Script | Purpose |
+| --- | --- |
+| [install-release.sh](Scripts/install-release.sh) | Build a release, replace the copy in Applications, and launch it. |
+| [render-screenshots.sh](Scripts/render-screenshots.sh) | Render the real SwiftUI panel with sample states, including [light mode while cooking](docs/on.png). |
+| [installer-art.swift](Scripts/installer-art.swift) | Draw the installer background at standard and Retina resolutions. |
+| [package-release.sh](Scripts/package-release.sh) | Build and verify a drag-and-drop DMG using a Python virtual environment under `build/`. |
 
-To build and verify a drag-and-drop DMG, run `Scripts/package-release.sh`. It installs dmgbuild in a local Python virtual environment under `build/`.
+For a notarized release, set `DEVELOPER_ID` to an installed Developer ID Application signing identity and `NOTARY_PROFILE` to a saved notarytool Keychain profile. The packaging script submits the disk image to Apple and staples the ticket. Leave both unset for an ad hoc build.
 
-The installer artwork is drawn by `Scripts/installer-art.swift` at standard and Retina resolutions. Finder supplies the draggable icons.
+</details>
 
-For a notarized build, set `DEVELOPER_ID` to an installed Developer ID Application signing identity and `NOTARY_PROFILE` to a saved notarytool Keychain profile before running the packaging script. This submits the signed disk image to Apple and staples the ticket. Leaving both unset makes an ad hoc local build.
+---
+
+<sub>Claude Cook is an independent macOS utility. It isn’t affiliated with Anthropic.</sub>
