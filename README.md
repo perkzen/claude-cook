@@ -21,20 +21,33 @@ Turn off the switch next to **Claude cooking** and let your Mac sleep before pac
 
 Requires macOS 26 or later. Supports Apple silicon and Intel.
 
-### Homebrew
+### Homebrew cask (no Xcode required)
+
+On macOS 26 or later, install the prebuilt app into Applications with [Homebrew](https://brew.sh).
+
+```sh
+brew install --cask perkzen/tap/claude-cook
+open -a "Claude Cook"
+```
+
+This installs the same ad hoc signed, unnotarized app as the DMG. macOS may block the first launch. Choose one installation method to avoid duplicate copies.
+
+Quit the app before updating with `brew upgrade --cask perkzen/tap/claude-cook`. To remove it, turn off the main switch and **Launch at login**, quit, then run `brew uninstall --cask claude-cook`.
+
+### Homebrew formula (build from source)
 
 Use this option if you have [Homebrew](https://brew.sh) and the full Xcode app. Use Xcode 26 or newer and Command Line Tools compatible with your macOS version. On macOS 27, Homebrew requires at least version 27 of both.
 
 ```sh
-brew install perkzen/tap/claude-cook
+brew install --formula perkzen/tap/claude-cook
 claude-cook
 ```
 
 The [formula](https://github.com/perkzen/homebrew-tap) installs XcodeGen and builds the tagged source locally. The second command opens the menu bar app. Quit any other copy first. Homebrew keeps its copy outside Applications.
 
-To update, quit Claude Cook, run `brew upgrade perkzen/tap/claude-cook`, then run `claude-cook`.
+To update, quit Claude Cook, run `brew upgrade --formula perkzen/tap/claude-cook`, then run `claude-cook`.
 
-To uninstall, turn off the main switch and **Launch at login**, then quit the app. Run `brew uninstall claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
+To uninstall, turn off the main switch and **Launch at login**, then quit the app. Run `brew uninstall --formula claude-cook` and optionally `brew untap perkzen/tap`. See [Permission](#permission) to remove the optional administrator rule.
 
 ### Drag and drop (DMG)
 
