@@ -1,0 +1,19 @@
+project.yml
+  s_d992332137e4d7::t_1a3b3407dbae08 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "13e4de41b2b583a227fbe381c698d9b26882931a",
+  "prompts": {},
+  "sessions": {
+    "s_d992332137e4d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a81b089c-c7c1-4395-baf7-78bd2870337b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
