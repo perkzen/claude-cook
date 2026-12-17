@@ -21,13 +21,7 @@ struct MenuContent: View {
             Divider()
 
             HStack {
-                Toggle("Launch at login", isOn: Binding(
-                    get: { state.launchesAtLogin },
-                    set: { state.setLaunchesAtLogin($0) }
-                ))
-                .toggleStyle(.switch)
-                .controlSize(.small)
-                .tint(.secondary)
+                settings
 
                 Spacer()
 
@@ -70,6 +64,25 @@ struct MenuContent: View {
             .labelsHidden()
             .tint(Color(red: 0.84, green: 0.34, blue: 0.20))
         }
+    }
+
+    private var settings: some View {
+        Menu {
+            Toggle("Keep screen on while cooking", isOn: Binding(
+                get: { state.keepsScreenOn },
+                set: { state.keepsScreenOn = $0 }
+            ))
+            Toggle("Launch at login", isOn: Binding(
+                get: { state.launchesAtLogin },
+                set: { state.setLaunchesAtLogin($0) }
+            ))
+        } label: {
+            Label("Settings", systemImage: "gearshape")
+        }
+        .menuStyle(.button)
+        .buttonStyle(.glass)
+        .fixedSize()
+        .help("Settings")
     }
 
     private var permission: some View {

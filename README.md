@@ -67,14 +67,14 @@ Start a task, click the mascot, and flip **Let Claude cook**. If the panel asks 
 | In the menu bar | In the panel | What your Mac does |
 | --- | --- | --- |
 | Nightcap | **Let Claude cook** · Claude sleeps as usual | Follows your normal sleep settings. |
-| Chef’s hat | **Claude cooking** · with the lid closed | Stays awake with the lid closed, even on battery. |
+| Chef’s hat | **Claude cooking** · with the lid closed | Stays awake with the lid closed, even on battery. With the lid open, the screen stays on too, unless you turn off **Keep screen on while cooking** in **Settings**. |
 
 The switch applies to the whole Mac. Claude Cook doesn’t connect to Claude, monitor coding agents, or detect when a job finishes. **Turn it off yourself when the work is done.** There’s no timer or low-battery cutoff.
 
-Enable **Launch at login** to open the app automatically. With **Reduce Motion** enabled, the mascot switches hats instantly and stays still.
+Open **Settings** at the bottom of the panel to turn **Keep screen on while cooking** on or off. It’s on by default. Enable **Launch at login** there to open the app automatically. With **Reduce Motion** enabled, the mascot switches hats instantly and stays still.
 
 > [!IMPORTANT]
-> **Quitting Claude Cook leaves the sleep setting in place.** Switch it off before putting your Mac in a bag. A running Mac can drain its battery and trap heat inside the bag.
+> **Quitting Claude Cook leaves the sleep setting in place.** The screen can go dark again, but the Mac itself stays awake. Switch it off before putting your Mac in a bag. A running Mac can drain its battery and trap heat inside the bag.
 
 ## Permission
 
@@ -105,7 +105,7 @@ sudo /usr/bin/pmset -a disablesleep 0
 
 ## Update or uninstall
 
-Quit Claude Cook before updating. Before uninstalling, **turn off the main switch and Launch at login**, then quit.
+Quit Claude Cook before updating. Before uninstalling, **turn off the main switch and Launch at login in Settings**, then quit.
 
 | Installed with | Update | Uninstall |
 | --- | --- | --- |

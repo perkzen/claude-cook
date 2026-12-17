@@ -15,6 +15,7 @@ final class SleepState {
     var needsPermission = false
     var errorMessage: String?
     var launchesAtLogin = true
+    var keepsScreenOn = true
 
     init(isSleepDisabled: Bool = false, needsPermission: Bool = false) {
         self.isSleepDisabled = isSleepDisabled

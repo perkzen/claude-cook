@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import ServiceManagement
 
@@ -11,6 +12,18 @@ final class SleepState {
     private(set) var errorMessage: String?
     private(set) var launchesAtLogin = false
 
+    /// Whether the screen stays on too while Claude cooks. `disablesleep`
+    /// only stops system sleep, so without this the display still dims.
+    var keepsScreenOn = UserDefaults.standard.object(forKey: "keepsScreenOn") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(keepsScreenOn, forKey: "keepsScreenOn")
+            syncCaffeinate()
+        }
+    }
+
+    /// `-w` ties `caffeinate` to this app: it exits when Claude Cook quits or crashes.
+    private var caffeinate: Process?
+
     init() {
         refresh()
     }
@@ -18,6 +31,21 @@ final class SleepState {
     func refresh() {
         isSleepDisabled = SleepControl.isSleepDisabled()
         launchesAtLogin = SMAppService.mainApp.status == .enabled
+        syncCaffeinate()
+    }
+
+    private func syncCaffeinate() {
+        let wanted = isSleepDisabled && keepsScreenOn
+        if wanted, caffeinate?.isRunning != true {
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/caffeinate")
+            process.arguments = ["-d", "-w", String(ProcessInfo.processInfo.processIdentifier)]
+            try? process.run()
+            caffeinate = process
+        } else if !wanted, let process = caffeinate {
+            process.terminate()
+            caffeinate = nil
+        }
     }
 
     func setSleepDisabled(_ disabled: Bool) {
